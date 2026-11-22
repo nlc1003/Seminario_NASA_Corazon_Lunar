@@ -346,7 +346,7 @@ datatable(tabla_indicadores, options = list(dom = "t", scrollX = TRUE))
 ```
 
 ```{r grafico_dias_choque, echo=TRUE}
-ggplot(tabla_indicadores, aes(x = Dias_Choque_Brusco, y = Tasa_100k, label = Provincias)) +
+grafico_dias_choque <- ggplot(tabla_indicadores, aes(x = Dias_Choque_Brusco, y = Tasa_100k, label = Provincias)) +
   geom_point(size = 4, colour = "firebrick") +
   geom_text(vjust = -1.1, size = 3.4) +
   scale_x_continuous(expand = expansion(mult = c(0.1, 0.15))) +
@@ -358,6 +358,9 @@ ggplot(tabla_indicadores, aes(x = Dias_Choque_Brusco, y = Tasa_100k, label = Pro
     y = "Tasa bruta de altas por 100.000 habitantes"
   ) +
   theme_classic()
+
+ggsave(filename = "grafico_5_dias_choque.png", plot = grafico_dias_choque, path = "OUTPUT", width = 22, height = 13, units = "cm", dpi = 300)
+grafico_dias_choque
 ```
 
 ### Variable de Control: Fase Lunar
@@ -373,7 +376,7 @@ luna_clima <- datos_ambientales %>%
     .groups = "drop"
   )
 
-datatable(luna_clima, options = list(dom = "t", scrollX = TRUE))
+datatable(luna_clima, options = list(dom = "t", pageLength = 16, scrollX = TRUE))
 
 grafico_luna <- ggplot(luna_clima, aes(x = Fase_Lunar, y = Choque_Medio, fill = Provincias)) +
   geom_col(position = "dodge", colour = "black") +
@@ -390,25 +393,17 @@ ggsave(filename = "grafico_4_luna_choque.png", plot = grafico_luna, path = "OUTP
 grafico_luna
 ```
 
-HEAD
-
-*Observaciones de los datos:*
-Al ajustar las cifras por cada 100.000 habitantes (Tasa_100k), se elimina el sesgo del tamaño poblacional de Sevilla y emerge el verdadero patrón epidemiológico y climático: provincias con mayor estrés térmico invernal o amplitud térmica como Burgos y A Coruña muestran tasas relativas superiores frente a climas subtropicales estables como Las Palmas. El gráfico de dispersión con ajuste lineal confirma la tendencia entre caídas interdiarias bruscas de temperatura (valores más negativos de $\Delta T$) y mayores tasas de incidencia hospitalaria. Por otro lado, la tasa ajustada en hombres duplica ampliamente a la de mujeres en todas las provincias, mientras que el número de lunas llenas resulta idéntico en todo el territorio.
-
 ### Distribución Espacial (Mapa)
 
 **Justificación geográfica:** La representación cartográfica mediante `mapSpain` permite contextualizar la distribución espacial de las tasas brutas frente a factores geográficos moduladores del clima, como la continentalidad y la altitud (Burgos a 918 m) frente a la amortiguación térmica oceánica (A Coruña) o subtropical (Las Palmas).
 
 ```{r mapa_espacial, echo=TRUE, warning=FALSE, message=FALSE, fig.width=7, fig.height=5, fig.align='center'}
-library(sf)
-library(mapSpain)
-
 mapa_espana_prov <- esp_get_prov(moveCAN = TRUE)
 
 estudio_corregido_mapa <- estudio_completo %>%
   mutate(
     cpro = case_when(
-            Provincias == "09 Burgos" ~ "09",
+      Provincias == "09 Burgos" ~ "09",
       Provincias == "41 Sevilla" ~ "41",
       Provincias == "35 Palmas, Las" ~ "35",
       Provincias == "15 Coruña, A" ~ "15",
@@ -430,6 +425,7 @@ mapa_intensidad <- ggplot(data = mapa_con_datos) +
     plot.title = element_text(hjust = 0.5, face = "bold")
   )
 
+ggsave(filename = "grafico_6_mapa_espacial.png", plot = mapa_intensidad, path = "OUTPUT", width = 21, height = 15, units = "cm", dpi = 300, bg = "white")
 mapa_intensidad
 ```
 
@@ -439,7 +435,7 @@ mapa_intensidad
 * No aparece un gradiente térmico claro. Burgos es la provincia más fría y la que más días con cambios bruscos acumula (39 días con |ΔT| ≥ 3 °C), pero tiene la tasa más baja. Las Palmas no tiene ningún día de ese tipo y su tasa es la segunda más alta.
 * En el gráfico de dispersión, las caídas máximas más negativas (Burgos, Sevilla) se asocian con tasas *menores*, es decir, el sentido contrario al de la hipótesis de partida. Con solo cuatro puntos esta recta es meramente orientativa.
 * Por sexo, la tasa en hombres es entre 2 y 3,5 veces la de las mujeres en las cuatro provincias.
-* La fase lunar es la misma en las cuatro provincias para cada fecha, por lo que no puede explicar diferencias entre ellas. Como variable de control, el choque térmico medio por fase lunar (sección 3.2, pestaña Variable de Control: Fase Lunar) es prácticamente constante entre fases dentro de cada provincia, variando apenas unas décimas de grado: 1,64–2,02 °C en Burgos, 1,05–1,68 °C en A Coruña y 0,41–0,44 °C en Las Palmas. Si hay diferencias, se deben al azar (solo 193 días) y no tienen plausibilidad biológica. `Dias_Luna_Llena` (45 días) cuenta los días que el paquete `lunar` clasifica como "Full", un cuarto del periodo, no los días de luna llena exacta.
+* La fase lunar es la misma en las cuatro provincias para cada fecha, por lo que no puede explicar diferencias entre ellas. Como variable de control, el choque térmico medio por fase lunar (sección 3.2, pestaña Variable de Control: Fase Lunar) es prácticamente constante entre fases dentro de cada provincia, variando apenas unas décimas de grado: 1,60–2,02 °C en Burgos, 1,05–1,68 °C en A Coruña, 0,20–0,44 °C en Las Palmas y 1,27–1,69 °C en Sevilla. Si hay diferencias, se deben al azar (solo 193 días) y no tienen plausibilidad biológica. `Dias_Luna_Llena` (45 días) cuenta los días que el paquete `lunar` clasifica como "Full", un cuarto del periodo, no los días de luna llena exacta.
 
 
 # 4. Conclusiones
@@ -467,4 +463,4 @@ mapa_intensidad
 * Santurtún, A., Fdez-Arroyabe, P., Royé, D., Zarrabeitia, M. T., & Álvarez Gutiérrez, A. (2019). Papel de la temperatura aparente y de los contaminantes atmosféricos en los ingresos por infarto agudo de miocardio en el norte de España. *Revista Española de Cardiología, 72*, 634-640. https://doi.org/10.1016/j.recesp.2018.05.032
 * Hanzlíková, H., Plavcová, E., Kynčl, J., Kříž, B., & Kyselý, J. (2015). Contrasting patterns of hot spell effects on morbidity and mortality for cardiovascular diseases in the Czech Republic, 1994-2009. *International Journal of Biometeorology, 59*(11), 1673-1684. https://pubmed.ncbi.nlm.nih.gov/25744153
 * Plavcová, E., & Kyselý, J. (2009). Effects of sudden air temperature and pressure changes on mortality in the Czech Republic. *Epidemiologie, mikrobiologie, imunologie*. https://www.prolekare.cz/en/journals/epidemiology-microbiology-immunology/2009-2/effects-of-sudden-air-temperature-and-pressure-changes-on-mortality-in-the-czech-republic-4683
-** Sanz, A., Real, A., & López de Armentia, N. (2026). *Impacto del estrés térmico ambiental en la incidencia cardiovascular aguda*https://github.com/nlc1003/Seminario_NASA_Corazon_Lunar
+* Sanz, A., Real, A., & López de Armentia, N. (2026). *Impacto del estrés térmico ambiental en la incidencia cardiovascular aguda*. https://github.com/nlc1003/Seminario_NASA_Corazon_Lunar
