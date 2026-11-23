@@ -1,4 +1,4 @@
-# Impacto del estrés térmico ambiental y ciclos lunares en la incidencia cardiovascular aguda: Un análisis basado en telemetría satelital
+# Impacto del estrés térmico ambiental en la incidencia cardiovascular aguda: Un análisis con datos de reanálisis NASA/POWER
 
 **Autores:** Nayara López de Armentia, Aurora Real y Álex Sanz  
 **Asignatura:** Fuentes de Datos Biomédicos y Web Semántica  
@@ -7,7 +7,10 @@
 ## Introducción
 Este proyecto explora la relación entre el perfil térmico ambiental y las tasas brutas de altas hospitalarias por infarto agudo de miocardio (IAM, CIE-10-MC I21-I22) en cuatro provincias españolas de clima contrastado durante 2024. Para ello se integran registros públicos del Instituto Nacional de Estadística (INE) con series climáticas diarias del proyecto NASA/POWER (reanálisis MERRA-2), incorporando además la fase lunar como variable de control sin relación causal plausible.
 
-## Objetivos
+**Objetivo general:** Explorar si existe relación entre el perfil térmico de cuatro provincias españolas de clima contrastado y su tasa bruta de altas hospitalarias por infarto agudo de miocardio (IAM), incluyendo la fase lunar como variable de control sin relación causal plausible.
+
+**Objetivos específicos:**
+## Objetivos específicos
 1. **Contraste geográfico y climático:** Comparar la tasa bruta de altas hospitalarias por IAM (por 100.000 habitantes) en cuatro provincias de clima contrastado: **Burgos** (continental frío), **A Coruña** (oceánico húmedo), **Sevilla** (mediterráneo cálido) y **Las Palmas** (subtropical estable).
 2. **Integración de fuentes heterogéneas:** Combinar ficheros CSV epidemiológicos y demográficos del INE con series diarias en formato GeoJSON de NASA/POWER.
 3. **Evaluación del perfil térmico:** Describir indicadores diarios de temperatura media (`T2M`), mínima (`T2M_MIN`), caída máxima interdiaria y días con cambios bruscos ($|\Delta T| \ge 3\text{ }^\circ\text{C}$), así como su estratificación por sexo y distribución espacial.
