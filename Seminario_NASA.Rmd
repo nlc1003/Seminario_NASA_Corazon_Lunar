@@ -239,7 +239,7 @@ datatable(estudio_completo, options = list(dom = "t", scrollX = TRUE))
 
 ### Perfil Térmico y Tasa Bruta
 
-**Justificación fisiológica:** La exposición sostenida a temperaturas medias bajas (`T2M`) induce un estado basal de hiperactividad simpática, hemoconcentración y aumento de factores procoagulantes (fibrinógeno y viscosidad plasmática), lo que teóricamente incrementaría la incidencia acumulada de eventos isquémicos. Esta primera visualización contrasta la tasa bruta de altas hospitalarias frente a la temperatura media y la frecuencia de episodios bruscos en cada provincia.
+**Justificación fisiológica:** La exposición sostenida a temperaturas medias bajas (`T2M`) induce un estado basal de hiperactividad simpática, hemoconcentración y aumento de factores procoagulantes (fibrinógeno y viscosidad plasmática), lo que podría incrementar la incidencia acumulada de eventos isquémicos. Esta primera visualización contrasta la tasa bruta de altas hospitalarias frente a la temperatura media y la frecuencia de episodios bruscos en cada provincia.
 
 ```{r grafico_principal, echo=TRUE}
 # GRÁFICA 1: Tasa bruta de altas por IAM (por 100.000 hab.) vs Perfil Térmico
@@ -267,7 +267,7 @@ grafico_principal
 
 ### Estratificación por Sexo
 
-**Justificación fisiológica:** La susceptibilidad al estrés térmico y a la cardiopatía isquémica presenta un marcado dimorfismo sexual. Los estrógenos endógenos ejercen un efecto cardioprotector mediante la vasodilatación mediada por óxido nítrico endotelial y la atenuación de la respuesta vasoconstrictora simpática frente al frío, mientras que los varones desarrollan aterosclerosis coronaria obstructiva a edades más tempranas. Desagregar las tasas por sexo permite comprobar si la brecha biológica se mantiene constante con independencia del clima provincial.
+**Justificación fisiológica:** La susceptibilidad al estrés térmico y a la cardiopatía isquémica presenta un diferencias descritas entre sexos. Los estrógenos endógenos ejercen un efecto cardioprotector mediante la vasodilatación mediada por óxido nítrico endotelial y la atenuación de la respuesta vasoconstrictora simpática frente al frío, mientras que los varones desarrollan aterosclerosis coronaria obstructiva a edades más tempranas. Desagregar las tasas por sexo permite comprobar si la brecha biológica se mantiene constante con independencia del clima provincial.
 
 ```{r grafico_sexo, echo=TRUE}
 # GRÁFICA 2: Comparativa de tasa bruta por Sexo y Provincia
@@ -443,7 +443,7 @@ mapa_intensidad
 1. *Sin patrón térmico claro:* con estos datos no se observa que las provincias más frías o con más cambios bruscos de temperatura tengan tasas de altas por IAM más altas. Burgos, la más extrema en frío y en choques térmicos, presenta la tasa más baja de las cuatro, por lo que la hipótesis de partida no se confirma. Esto no descarta un efecto de la temperatura, solo indica que este diseño no lo detecta.
 2. *Brecha por sexo:* la tasa en hombres es entre 2 y 3,5 veces la de las mujeres en las cuatro provincias, lo que constituye el patrón más consistente de todo el análisis.
 3. *Fase lunar como variable de control:* la fase lunar es idéntica en las cuatro provincias, por lo que no puede explicar las diferencias entre ellas. Se ha empleado como variable sin relación causal plausible para contrastar si los indicadores térmicos diarios varían con ella (observándose valores prácticamente estables entre fases dentro de cada provincia, con diferencias de apenas unas décimas que se deben al azar muestral). No ha podido contrastarse directamente con los infartos porque no se dispone de altas con resolución diaria.
-4. *Tasas brutas, no ajustadas:* dividir por la población permite comparar provincias de distinto tamaño, pero no elimina el efecto de la estructura de edad. Las diferencias entre provincias pueden deberse en parte a ella.
+4. *Tasas brutas, no ajustadas:* dividir por la población permite comparar provincias de distinto tamaño, pero no elimina el efecto de la estructura de edad. Las diferencias entre provincias pueden deberse en parte a ella.Por ejemplo, el mayor envejecimiento de la población en A Coruña podría contribuir a su tasa más alta, aunque con estos datos no puede comprobarse.
 
 # 5. Limitaciones
 
@@ -452,6 +452,8 @@ mapa_intensidad
 * **Variable de resultado:** las altas hospitalarias no equivalen a incidencia. Incluyen reingresos y no recogen los infartos que no llegan a hospitalización. Habría que comprobar si el INE las asigna por provincia de residencia o del hospital.
 * **Fuente climática:** NASA/POWER es un reanálisis con malla de unas decenas de kilómetros, no una estación. Un único punto representa a toda la provincia (en A Coruña, Santiago de Compostela).
 * **Factores no controlados:** edad, prevalencia de factores de riesgo cardiovascular y acceso a la atención sanitaria.
+* **Umbral de cambio brusco:** el umbral fijo de 3 °C es arbitrario y penaliza a provincias de clima oceánico estable (Las Palmas, 0 días). Un umbral relativo a la variabilidad de cada provincia sería más comparable.
+* **Trabajo futuro:** como continuación del estudio, convendría ampliar el análisis a las 52 provincias españolas y estandarizar las tasas por edad.
 
 # 6. Referencias
 * Instituto Nacional de Estadística (INE). (2024). *Encuesta de Morbilidad Hospitalaria: altas por diagnóstico, provincia y sexo*. https://www.ine.es 
@@ -459,7 +461,7 @@ mapa_intensidad
 * NASA Prediction Of Worldwide Energy Resources (POWER). (2024). *Daily API, parámetros T2M y T2M_MIN*. https://power.larc.nasa.gov/
 * Gelaro, R., et al. (2017). The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2). *Journal of Climate, 30*(14), 5419-5454.
 * Wickham, H., et al. (2019). Welcome to the tidyverse. *Journal of Open Source Software, 4*(43), 1686.
-* Achebak, H., Rey, G., Lloyd, S. J., Quijal-Zamorano, M., Méndez-Turrubiates, R. F., & Ballester, J. (2024). Ambient temperature and risk of cardiovascular and respiratory adverse health outcomes: a nationwide cross-sectional study from Spain. PMID 38364198. https://pubmed.ncbi.nlm.nih.gov/38364198/
+* Achebak, H., Rey, G., Lloyd, S. J., Quijal-Zamorano, M., Méndez-Turrubiates, R. F., & Ballester, J. (2024). Ambient temperature and risk of cardiovascular and respiratory adverse health outcomes: a nationwide cross-sectional study from Spain. https://pubmed.ncbi.nlm.nih.gov/38364198/
 * Santurtún, A., Fdez-Arroyabe, P., Royé, D., Zarrabeitia, M. T., & Álvarez Gutiérrez, A. (2019). Papel de la temperatura aparente y de los contaminantes atmosféricos en los ingresos por infarto agudo de miocardio en el norte de España. *Revista Española de Cardiología, 72*, 634-640. https://doi.org/10.1016/j.recesp.2018.05.032
 * Hanzlíková, H., Plavcová, E., Kynčl, J., Kříž, B., & Kyselý, J. (2015). Contrasting patterns of hot spell effects on morbidity and mortality for cardiovascular diseases in the Czech Republic, 1994-2009. *International Journal of Biometeorology, 59*(11), 1673-1684. https://pubmed.ncbi.nlm.nih.gov/25744153
 * Plavcová, E., & Kyselý, J. (2009). Effects of sudden air temperature and pressure changes on mortality in the Czech Republic. *Epidemiologie, mikrobiologie, imunologie*. https://www.prolekare.cz/en/journals/epidemiology-microbiology-immunology/2009-2/effects-of-sudden-air-temperature-and-pressure-changes-on-mortality-in-the-czech-republic-4683
