@@ -10,7 +10,6 @@ Este proyecto explora la relación entre el perfil térmico ambiental y las tasa
 **Objetivo general:** Explorar si existe relación entre el perfil térmico de cuatro provincias españolas de clima contrastado y su tasa bruta de altas hospitalarias por infarto agudo de miocardio (IAM), incluyendo la fase lunar como variable de control sin relación causal plausible.
 
 **Objetivos específicos:**
-## Objetivos específicos
 1. **Contraste geográfico y climático:** Comparar la tasa bruta de altas hospitalarias por IAM (por 100.000 habitantes) en cuatro provincias de clima contrastado: **Burgos** (continental frío), **A Coruña** (oceánico húmedo), **Sevilla** (mediterráneo cálido) y **Las Palmas** (subtropical estable).
 2. **Integración de fuentes heterogéneas:** Combinar ficheros CSV epidemiológicos y demográficos del INE con series diarias en formato GeoJSON de NASA/POWER.
 3. **Evaluación del perfil térmico:** Describir indicadores diarios de temperatura media (`T2M`), mínima (`T2M_MIN`), caída máxima interdiaria y días con cambios bruscos ($|\Delta T| \ge 3\text{ }^\circ\text{C}$), así como su estratificación por sexo y distribución espacial.
