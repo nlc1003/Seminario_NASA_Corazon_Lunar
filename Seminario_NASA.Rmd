@@ -1,7 +1,7 @@
 ---
 title: "Impacto del estrés térmico ambiental en la incidencia cardiovascular aguda: Un análisis con datos de reanálisis NASA/POWER"
 subtitle: "Fuentes de Datos Biomédicos y Web Semántica"
-author: "Alex Sanz, Aurora Real y Nayara López de Armentia "
+author: "Nayara López de Armentia, Aurora Real y Alex Sanz"
 date: "`r Sys.Date()`"
 output: 
   html_document:
@@ -267,7 +267,7 @@ grafico_principal
 
 ### Estratificación por Sexo
 
-**Justificación fisiológica:** La susceptibilidad al estrés térmico y a la cardiopatía isquémica presenta un diferencias descritas entre sexos. Los estrógenos endógenos ejercen un efecto cardioprotector mediante la vasodilatación mediada por óxido nítrico endotelial y la atenuación de la respuesta vasoconstrictora simpática frente al frío, mientras que los varones desarrollan aterosclerosis coronaria obstructiva a edades más tempranas. Desagregar las tasas por sexo permite comprobar si la brecha biológica se mantiene constante con independencia del clima provincial.
+**Justificación fisiológica:** La susceptibilidad al estrés térmico y a la cardiopatía isquémica presenta diferencias descritas entre sexos. Los estrógenos endógenos ejercen un efecto cardioprotector mediante la vasodilatación mediada por óxido nítrico endotelial y la atenuación de la respuesta vasoconstrictora simpática frente al frío, mientras que los varones desarrollan aterosclerosis coronaria obstructiva a edades más tempranas. Desagregar las tasas por sexo permite comprobar si la brecha biológica se mantiene constante con independencia del clima provincial.
 
 ```{r grafico_sexo, echo=TRUE}
 # GRÁFICA 2: Comparativa de tasa bruta por Sexo y Provincia
