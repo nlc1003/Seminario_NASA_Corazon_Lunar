@@ -19,12 +19,12 @@ Este proyecto explora la relación entre el perfil térmico ambiental y las tasa
 
 El análisis exploratorio de 2024 en las cuatro provincias de contraste climático muestra las siguientes claves:
 
-| Provincia | Perfil climático | Tasa bruta IAM (por 100.000 hab.) | Días con choque brusco ($\|\Delta T\| \ge 3\text{ }^\circ\text{C}$) |
-| :--- | :--- | :---: | :---: |
-| **A Coruña** *(ref. Santiago)* | Oceánico húmedo | ≈ 149 | — |
-| **Las Palmas** | Subtropical estable | ≈ 139 | 0 |
-| **Sevilla** | Mediterráneo cálido | ≈ 120 | — |
-| **Burgos** | Continental frío (918 m) | ≈ 115 | 39 |
+| Provincia | Perfil climático | Temp. media (°C) | Tasa bruta IAM (por 100.000 hab.) | Días con choque brusco (\|ΔT\| ≥ 3 °C) |
+| :--- | :--- | :---: | :---: | :---: |
+| **A Coruña** *(ref. Santiago)* | Oceánico húmedo | 12,65 | 149,09 | 13 |
+| **Las Palmas** | Subtropical estable | 20,11 | 139,29 | 0 |
+| **Sevilla** | Mediterráneo cálido | 17,36 | 119,93 | 19 |
+| **Burgos** | Continental frío (918 m) | 9,85 | 115,39 | 39 |
 
 * **Sin gradiente térmico claro:** la hipótesis de partida no se confirma con este diseño. Burgos, la provincia más fría y la que más días de cambio térmico brusco acumula (39 días frente a 0 en Las Palmas), presenta la tasa bruta más baja, mientras que A Coruña y Las Palmas registran las más altas. Esto refleja limitaciones propias del diseño ecológico ($n = 4$), el desajuste temporal (194 días de clima frente a altas anuales) y el uso de tasas brutas sin estandarizar por edad.
 * **Brecha consistente por sexo:** constituye el patrón más sólido de todo el análisis; en las cuatro provincias, la tasa bruta de altas por IAM en hombres es entre **2 y 3,5 veces** superior a la de las mujeres.
