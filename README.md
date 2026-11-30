@@ -15,6 +15,32 @@ Este proyecto explora la relación entre el perfil térmico ambiental y las tasa
 3. **Evaluación del perfil térmico:** Describir indicadores diarios de temperatura media (`T2M`), mínima (`T2M_MIN`), caída máxima interdiaria y días con cambios bruscos ($|\Delta T| \ge 3\text{ }^\circ\text{C}$), así como su estratificación por sexo y distribución espacial.
 4. **Variable de control:** Incorporar el cálculo de la fase lunar mediante el paquete `lunar` de R para comprobar que los indicadores térmicos diarios no presentan patrones sistemáticos frente a una variable arbitraria.
 
+## Resultados principales
+
+El análisis exploratorio de 2024 en las cuatro provincias de contraste climático muestra las siguientes claves:
+
+| Provincia | Perfil climático | Tasa bruta IAM (por 100.000 hab.) | Días con choque brusco ($\|\Delta T\| \ge 3\text{ }^\circ\text{C}$) |
+| :--- | :--- | :---: | :---: |
+| **A Coruña** *(ref. Santiago)* | Oceánico húmedo | ≈ 149 | — |
+| **Las Palmas** | Subtropical estable | ≈ 139 | 0 |
+| **Sevilla** | Mediterráneo cálido | ≈ 120 | — |
+| **Burgos** | Continental frío (918 m) | ≈ 115 | 39 |
+
+* **Sin gradiente térmico claro:** la hipótesis de partida no se confirma con este diseño. Burgos, la provincia más fría y la que más días de cambio térmico brusco acumula (39 días frente a 0 en Las Palmas), presenta la tasa bruta más baja, mientras que A Coruña y Las Palmas registran las más altas. Esto refleja limitaciones propias del diseño ecológico ($n = 4$), el desajuste temporal (194 días de clima frente a altas anuales) y el uso de tasas brutas sin estandarizar por edad.
+* **Brecha consistente por sexo:** constituye el patrón más sólido de todo el análisis; en las cuatro provincias, la tasa bruta de altas por IAM en hombres es entre **2 y 3,5 veces** superior a la de las mujeres.
+* **Variable de control (fase lunar):** el choque térmico medio diario se mantiene prácticamente estable entre fases lunares dentro de cada provincia (1,60–2,02 °C en Burgos; 1,05–1,68 °C en A Coruña; 0,20–0,44 °C en Las Palmas; 1,27–1,69 °C en Sevilla), con variaciones mínimas atribuibles al azar muestral.
+
+### Visualizaciones destacadas
+
+#### Tasa bruta de IAM según perfil térmico
+![Tasa bruta de altas por IAM según perfil térmico](OUTPUT/grafico_1_tasa_clima.png)
+
+#### Estratificación por sexo
+![Tasa de altas hospitalarias por IAM según sexo](OUTPUT/grafico_2_tasa_sexo.png)
+
+#### Distribución espacial provincial
+![Distribución espacial de la tasa de IAM](OUTPUT/grafico_6_mapa_espacial.png)
+
 ## Estructura del repositorio
 El proyecto sigue un flujo de trabajo reproducible en RStudio mediante rutas relativas:
 

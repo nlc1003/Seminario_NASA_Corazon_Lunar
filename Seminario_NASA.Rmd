@@ -56,6 +56,8 @@ Explorar si existe relación entre el perfil térmico de cuatro provincias espa�
 ## 2.1. Fuentes de datos y auditoría de metadatos
 El flujo de trabajo se estructura dentro del proyecto de RStudio empleando exclusivamente **rutas relativas** (`INPUT/DATA/` y `OUTPUT/`), evitando el uso de `setwd()` para garantizar la reproducibilidad del análisis.
 
+Todo el código, los datos originales y el informe generado están disponibles de forma abierta en el repositorio de GitHub del proyecto: [Seminario_NASA_Corazon_Lunar](https://github.com/nlc1003/Seminario_NASA_Corazon_Lunar).
+
 Se han integrado tres fuentes heterogéneas de datos:
 1. **Morbilidad hospitalaria (`infartos_españa.csv`):** Altas hospitalarias por infarto agudo de miocardio (CIE-10-MC I21-I22) procedentes del Instituto Nacional de Estadística (INE), correspondientes al año 2024.
 2. **Demografía provincial (`poblacion_provincias.csv`):** Cifras oficiales de población del INE a 1 de julio de 2024 desagregadas por provincia y sexo, indispensables para transformar los recuentos brutos en tasas comparables por cada 100.000 habitantes.
